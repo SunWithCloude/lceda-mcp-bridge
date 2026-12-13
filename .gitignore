@@ -1,0 +1,9 @@
+node_modules/
+build/dist/*.eext
+dist/
+.eslintcache
+debug.log
+coverage/
+*.log
+.ne555*-state.json
+.easyeda-bridge/

@@ -1,0 +1,37 @@
+EDA MCP Bridge
+Copyright 2026 JLCEDA
+
+This product includes software developed by JLCEDA (https://lceda.cn/).
+
+====================================================================
+
+This extension is a derivative work of "eext-run-api-gateway"
+(v1.0.9, https://github.com/easyeda/eext-run-api-gateway),
+Copyright JLCEDA, licensed under the Apache License, Version 2.0.
+
+The WebSocket connection layer (port scan, handshake, heartbeat with
+late-tick grace, silence detection, visibility self-healing, watchdog,
+permission probe, outbox, stable windowId via sessionStorage, remembered
+port, exponential backoff) was adapted from that project and modified
+for this product: port-file-first discovery, handshake token
+authentication, request journal with id-based replay protection,
+typed tool handlers, and a status panel were added; upstream code not
+relevant to the connection layer was removed.
+
+The packaging toolchain (build/packaged.ts, build/utils.ts,
+config/esbuild.common.ts) originates from "easyeda-api-sdk"
+(SDK 1.6.22, commit 493dfcfccbab8974452052be5ade60e0272024fb),
+Apache-2.0, Copyright JLCEDA, with minor modifications (source
+notices, explicit output directory creation).
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.

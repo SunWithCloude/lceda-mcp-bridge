@@ -1,0 +1,16 @@
+{
+	"About": "关于",
+	"EDA MCP Bridge v": "EDA MCP Bridge v${1}",
+	"Connected (port ": "已连接（端口 ${1}",
+	"Disconnected": "未连接",
+	"Reconnecting...": "正在重新连接...",
+	"Bridge not found, retrying in ": "未找到 Bridge 服务，${1} 秒后重试",
+	"Bridge still not found": "仍未找到 Bridge 服务。请启动 Bridge（MCP 服务器，通常由 Claude Code 会话自动拉起），并保持本窗口在前台。扩展会继续重试。",
+	"Bridge connected (port ": "Bridge 已连接（端口 ${1}",
+	"Auto-Connect enabled": "已启用自动连接",
+	"Auto-Connect disabled": "已禁用自动连接",
+	"Connection stopped": "已停止连接",
+	"External interaction required": "请开启允许外部交互后重试。在「高级 - 扩展管理器 - EDA MCP Bridge - 配置 - 允许外部交互」",
+	"Port file not readable, falling back to scan": "端口文件不可读，回退到端口扫描",
+	"Status panel opened": "状态面板已打开"
+}

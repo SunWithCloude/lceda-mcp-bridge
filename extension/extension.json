@@ -1,0 +1,233 @@
+{
+	"name": "eda-mcp-bridge",
+	"uuid": "bb645db4ea8b4a5593c5e2af7ae44592",
+	"displayName": "EDA MCP Bridge",
+	"description": "面向 Claude Code（MCP）的本机桥接扩展：自动连接本机 Bridge 服务，提供类型化查询工具、按 ID 幂等执行与状态面板",
+	"version": "1.1.4",
+	"publisher": "EasyEDA",
+	"engines": {
+		"eda": "^3.2.0"
+	},
+	"license": "Apache-2.0",
+	"repository": {
+		"type": "extension-store",
+		"url": "https://github.com/easyeda/eext-run-api-gateway"
+	},
+	"categories": "Other",
+	"keywords": [
+		"MCP",
+		"Bridge",
+		"AI",
+		"Claude Code"
+	],
+	"images": {
+		"logo": "./images/logo.png"
+	},
+	"homepage": "https://github.com/easyeda/eext-run-api-gateway",
+	"bugs": "https://github.com/easyeda/eext-run-api-gateway/issues",
+	"activationEvents": {
+		"onStartupFinished": true
+	},
+	"entry": "./dist/index",
+	"dependentExtensions": {},
+	"headerMenus": {
+		"home": [
+			{
+				"id": "EDA MCP Bridge",
+				"title": "EDA MCP Bridge",
+				"menuItems": [
+					{
+						"id": "Reconnect",
+						"title": "Reconnect",
+						"registerFn": "reconnect"
+					},
+					{
+						"id": "StopConnection",
+						"title": "Stop Connection",
+						"registerFn": "stopConnection"
+					},
+					{
+						"id": "ToggleAutoConnect",
+						"title": "Toggle Auto-Connect Status",
+						"registerFn": "toggleAutoConnect"
+					},
+					{
+						"id": "StatusPanel",
+						"title": "Status Panel",
+						"registerFn": "openStatusPanel"
+					},
+					{
+						"id": "About",
+						"title": "About...",
+						"registerFn": "about"
+					}
+				]
+			}
+		],
+		"blank": [
+			{
+				"id": "EDA MCP Bridge",
+				"title": "EDA MCP Bridge",
+				"menuItems": [
+					{
+						"id": "Reconnect",
+						"title": "Reconnect",
+						"registerFn": "reconnect"
+					},
+					{
+						"id": "StopConnection",
+						"title": "Stop Connection",
+						"registerFn": "stopConnection"
+					},
+					{
+						"id": "ToggleAutoConnect",
+						"title": "Toggle Auto-Connect Status",
+						"registerFn": "toggleAutoConnect"
+					},
+					{
+						"id": "StatusPanel",
+						"title": "Status Panel",
+						"registerFn": "openStatusPanel"
+					},
+					{
+						"id": "About",
+						"title": "About...",
+						"registerFn": "about"
+					}
+				]
+			}
+		],
+		"sch": [
+			{
+				"id": "EDA MCP Bridge",
+				"title": "EDA MCP Bridge",
+				"menuItems": [
+					{
+						"id": "Reconnect",
+						"title": "Reconnect",
+						"registerFn": "reconnect"
+					},
+					{
+						"id": "StopConnection",
+						"title": "Stop Connection",
+						"registerFn": "stopConnection"
+					},
+					{
+						"id": "ToggleAutoConnect",
+						"title": "Toggle Auto-Connect Status",
+						"registerFn": "toggleAutoConnect"
+					},
+					{
+						"id": "StatusPanel",
+						"title": "Status Panel",
+						"registerFn": "openStatusPanel"
+					},
+					{
+						"id": "About",
+						"title": "About...",
+						"registerFn": "about"
+					}
+				]
+			}
+		],
+		"symbol": [
+			{
+				"id": "EDA MCP Bridge",
+				"title": "EDA MCP Bridge",
+				"menuItems": [
+					{
+						"id": "Reconnect",
+						"title": "Reconnect",
+						"registerFn": "reconnect"
+					},
+					{
+						"id": "StopConnection",
+						"title": "Stop Connection",
+						"registerFn": "stopConnection"
+					},
+					{
+						"id": "ToggleAutoConnect",
+						"title": "Toggle Auto-Connect Status",
+						"registerFn": "toggleAutoConnect"
+					},
+					{
+						"id": "StatusPanel",
+						"title": "Status Panel",
+						"registerFn": "openStatusPanel"
+					},
+					{
+						"id": "About",
+						"title": "About...",
+						"registerFn": "about"
+					}
+				]
+			}
+		],
+		"pcb": [
+			{
+				"id": "EDA MCP Bridge",
+				"title": "EDA MCP Bridge",
+				"menuItems": [
+					{
+						"id": "Reconnect",
+						"title": "Reconnect",
+						"registerFn": "reconnect"
+					},
+					{
+						"id": "StopConnection",
+						"title": "Stop Connection",
+						"registerFn": "stopConnection"
+					},
+					{
+						"id": "ToggleAutoConnect",
+						"title": "Toggle Auto-Connect Status",
+						"registerFn": "toggleAutoConnect"
+					},
+					{
+						"id": "StatusPanel",
+						"title": "Status Panel",
+						"registerFn": "openStatusPanel"
+					},
+					{
+						"id": "About",
+						"title": "About...",
+						"registerFn": "about"
+					}
+				]
+			}
+		],
+		"footprint": [
+			{
+				"id": "EDA MCP Bridge",
+				"title": "EDA MCP Bridge",
+				"menuItems": [
+					{
+						"id": "Reconnect",
+						"title": "Reconnect",
+						"registerFn": "reconnect"
+					},
+					{
+						"id": "StopConnection",
+						"title": "Stop Connection",
+						"registerFn": "stopConnection"
+					},
+					{
+						"id": "ToggleAutoConnect",
+						"title": "Toggle Auto-Connect Status",
+						"registerFn": "toggleAutoConnect"
+					},
+					{
+						"id": "StatusPanel",
+						"title": "Status Panel",
+						"registerFn": "openStatusPanel"
+					},
+					{
+						"id": "About",
+						"title": "About...",
+						"registerFn": "about"
+					}
+				]
+			}
+		]
+	}
+}

@@ -1,0 +1,13 @@
+{
+	"About...": "About...",
+	"EDA MCP Bridge": "EDA MCP Bridge",
+	"Reconnect": "Reconnect",
+	"Stop Connection": "Stop Connection",
+	"Toggle Auto-Connect Status": "Toggle Auto-Connect Status",
+	"Status Panel": "Status Panel",
+	"面向 Claude Code（MCP）的本机桥接扩展：自动连接本机 Bridge 服务，提供类型化查询工具、按 ID 幂等执行与状态面板": "Local bridge extension for Claude Code (MCP): auto-connects to the local bridge server, provides typed query tools, id-based idempotent execution and a status panel.",
+	"MCP": "MCP",
+	"Bridge": "Bridge",
+	"AI": "AI",
+	"Claude Code": "Claude Code"
+}

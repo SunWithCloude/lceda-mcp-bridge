@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDA MCP Bridge</title>
+<style>
+	:root {
+		color-scheme: dark;
+	}
+	* { box-sizing: border-box; margin: 0; padding: 0; }
+	body {
+		font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+		background: #17141f;
+		color: #d8d4e8;
+		font-size: 13px;
+		padding: 14px;
+		line-height: 1.5;
+	}
+	h1 { font-size: 15px; color: #a99ff0; margin-bottom: 2px; }
+	.sub { color: #8a84a3; font-size: 11px; margin-bottom: 12px; }
+	.card {
+		background: #221d31;
+		border: 1px solid #37304d;
+		border-radius: 8px;
+		padding: 10px 12px;
+		margin-bottom: 10px;
+	}
+	.row { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
+	.k { color: #8a84a3; flex-shrink: 0; }
+	.v { text-align: right; word-break: break-all; font-family: Consolas, monospace; font-size: 12px; }
+	.badge {
+		display: inline-block; padding: 1px 10px; border-radius: 10px;
+		font-weight: 600; font-size: 13px;
+	}
+	.ok  { background: #1d3a26; color: #7ede96; border: 1px solid #2e5c3c; }
+	.bad { background: #3a1d22; color: #f28b94; border: 1px solid #5c2e34; }
+	.warn { background: #3a321d; color: #e8c66a; border: 1px solid #5c4f2e; }
+	h2 { font-size: 12px; color: #a99ff0; margin: 4px 0 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+	table { width: 100%; border-collapse: collapse; font-family: Consolas, monospace; font-size: 11px; }
+	th { text-align: left; color: #8a84a3; font-weight: 500; padding: 2px 4px; border-bottom: 1px solid #37304d; }
+	td { padding: 3px 4px; border-bottom: 1px solid #2a2439; word-break: break-all; }
+	td.err { color: #f28b94; }
+	td.ok2 { color: #7ede96; }
+	.mono { font-family: Consolas, monospace; }
+	.empty { color: #8a84a3; font-style: italic; padding: 4px; }
+	.foot { color: #6d6784; font-size: 10px; text-align: center; margin-top: 8px; }
+	#refresh { float: right; font-size: 11px; color: #8a84a3; }
+</style>
+</head>
+<body>
+	<h1>EDA MCP Bridge <span id="refresh"></span></h1>
+	<div class="sub">Claude Code 本机桥接 · 状态面板</div>
+
+	<div class="card">
+		<div class="row"><span class="k">连接状态</span><span class="v" id="conn"><span class="badge warn">…</span></span></div>
+		<div class="row"><span class="k">EDA 版本</span><span class="v" id="edaVer">-</span></div>
+		<div class="row"><span class="k">端口</span><span class="v" id="port">-</span></div>
+		<div class="row"><span class="k">窗口 ID</span><span class="v" id="winId">-</span></div>
+		<div class="row"><span class="k">重试计数</span><span class="v" id="retry">0</span></div>
+		<div class="row"><span class="k">外部交互权限</span><span class="v" id="perm">-</span></div>
+		<div class="row"><span class="k">端口文件 token</span><span class="v" id="token">-</span></div>
+		<div class="row"><span class="k">协议版本</span><span class="v" id="proto">-</span></div>
+		<div class="row"><span class="k">journal 条目</span><span class="v" id="jsize">0</span></div>
+	</div>
+
+	<div class="card">
+		<h2>最近请求</h2>
+		<div id="recent"><div class="empty">暂无请求</div></div>
+	</div>
+
+	<div class="foot">通过菜单「EDA MCP Bridge」可重连 / 停止 / 切换自动连接</div>
+
+<script>
+(function () {
+	'use strict';
+	// 面板运行在扩展 iframe 内，使用注入的 eda 全局；禁止 window.parent.eda。
+	var TOPIC = 'mcp-bridge-status';
+	var el = function (id) { return document.getElementById(id); };
+
+	function esc(s) {
+		return String(s).replace(/[&<>"']/g, function (c) {
+			return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+		});
+	}
+
+	function fmtTime(at) {
+		if (!at) return '';
+		var d = new Date(at);
+		var p = function (n) { return (n < 10 ? '0' : '') + n; };
+		return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+	}
+
+	function render(st) {
+		var connHtml;
+		if (st.connected) {
+			connHtml = '<span class="badge ok">已连接</span>';
+		}
+		else if (st.connecting) {
+			connHtml = '<span class="badge warn">连接中</span>';
+		}
+		else if (st.stopped) {
+			connHtml = '<span class="badge bad">已手动停止</span>';
+		}
+		else if (st.permissionBlocked) {
+			connHtml = '<span class="badge bad">缺少外部交互权限</span>';
+		}
+		else {
+			connHtml = '<span class="badge bad">未连接（重试 #' + st.retryCount + '）</span>';
+		}
+		el('conn').innerHTML = connHtml;
+		el('edaVer').textContent = st.edaVersion || '-';
+		el('port').textContent = st.port != null ? st.port : '-';
+		el('winId').textContent = st.windowId || '(未注册)';
+		el('retry').textContent = st.retryCount != null ? st.retryCount : '-';
+		el('perm').textContent = st.permissionBlocked ? '未开启' : '已开启';
+		el('token').textContent = st.hasToken ? '已读取（握手鉴权启用）' : '不可读（扫描兜底）';
+		el('proto').textContent = 'v' + st.protocolVersion;
+		el('jsize').textContent = st.journalSize != null ? st.journalSize : '-';
+
+		var recent = st.recent || [];
+		if (!recent.length) {
+			el('recent').innerHTML = '<div class="empty">暂无请求</div>';
+			return;
+		}
+		var rows = recent.map(function (r) {
+			var cls = r.type === 'error' ? 'err' : 'ok2';
+			var shortId = String(r.id || '').slice(0, 8);
+			return '<tr><td class="mono">' + esc(shortId) + '</td>'
+				+ '<td>' + esc(fmtTime(r.at)) + '</td>'
+				+ '<td class="' + cls + '">' + esc(r.summary) + '</td></tr>';
+		}).join('');
+		el('recent').innerHTML = '<table><tr><th>请求 ID</th><th>时间</th><th>结果摘要</th></tr>' + rows + '</table>';
+	}
+
+	function tick() {
+		try {
+			eda.sys_MessageBus.rpcCall(TOPIC, undefined, 1500).then(function (st) {
+				if (st) render(st);
+				el('refresh').textContent = '';
+			}).catch(function () {
+				el('refresh').textContent = '(主进程无响应)';
+			});
+		}
+		catch (e) {
+			el('refresh').textContent = '(messageBus 不可用)';
+		}
+	}
+
+	tick();
+	setInterval(tick, 2000);
+})();
+</script>
+</body>
+</html>
